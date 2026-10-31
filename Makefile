@@ -1,7 +1,7 @@
 CFLAGS_MODULE += -Wno-declaration-after-statement -Werror
 APP_CFLAGS = -std=c11 -pipe -O2 -Werror
 
-KERNEL_SRC := <PATH_TO_YOUR_5.15.127_KERNEL>
+KERNEL_SRC := ~/linux-5.15.165
 SUBDIR := $(PWD)
 
 CC ?= gcc
