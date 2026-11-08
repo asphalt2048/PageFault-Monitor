@@ -175,8 +175,9 @@ int register_task(pid_t pid){
    // start the sampler when first task register itself
    if(list_empty(&pcb_list)){
       // TODO: might want to change the delay here
+      buffer_index = 0;    // TODO: not very elegant
+      pr_info("Starting sampler\n");
       schedule_delayed_work(&mp3_sampler, msecs_to_jiffies(0));
-
    }
    list_add(&pcb->list, &pcb_list);
    mutex_unlock(&pcb_list_lock);
@@ -255,7 +256,7 @@ static ssize_t mp3_write(struct file *file, const char __user *buf, size_t count
    }
 
 
-   if(copy_from_user(k_buffer, buf, count)){
+   if(copy_from_user(k_buffer, buf, copy_size)){
       pr_err("copy_from_user failed\n");
       return -EFAULT;
    }
@@ -367,6 +368,9 @@ int __init mp3_init(void)
    status = proc_create("status", 0666, mp3, &mp3_ops);
    
    printk(KERN_ALERT "MP3 MODULE LOADED\n");
+
+   pr_info("/*-----------------------------------CPU HZ--------------------------------------------*/\n");
+   pr_info("MP3 HZ=%d\n", HZ);
    return 0;   
 }
 
