@@ -21,7 +21,7 @@
 #include <linux/cdev.h>
 #include "mp3_given.h"
 
-MODULE_AUTHOR("");
+MODULE_AUTHOR("Zenghao Li");
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("CS-423 MP3");
 
@@ -121,7 +121,6 @@ void mp3_sampler_handler(struct work_struct *work){
    }
    mutex_unlock(&pcb_list_lock);
 
-   // TODO: do we need a lock here?
    if(buffer_index < MAX_SAMPLE){
       memcpy(shared_mem_buffer + buffer_index*sizeof(struct sample_struct), &sample, sizeof(struct sample_struct));
       buffer_index++;
@@ -175,7 +174,7 @@ int register_task(pid_t pid){
    // start the sampler when first task register itself
    if(list_empty(&pcb_list)){
       // TODO: might want to change the delay here
-      buffer_index = 0;    // TODO: not very elegant
+      buffer_index = 0;    // TODO: not very elegant, ring buffer will be better. But this is enough for this MP
       pr_info("Starting sampler\n");
       schedule_delayed_work(&mp3_sampler, msecs_to_jiffies(0));
    }
