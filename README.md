@@ -71,8 +71,8 @@ In this case, two threads are created and runs in parallel, each allocate 1024MB
 ```
 
 ##### Qemu with 4G Memory
-![fault plot](./case_1_work_1_2_old.png)
-![cpu unitlization](./case_1_work_1_2_cpu_old.png)
+![fault plot](./plot/case_1_work_1_2_old.png)
+![cpu unitlization](./plot/case_1_work_1_2_cpu_old.png)
 
 As we can see from the above plot, soft(minor) page fault grows with time, faster in the beginning, and slows down as time pass by.
 
@@ -89,8 +89,8 @@ The hard(major) page fault is near zero(actually 4).
     3. **sudden spike in cpu utilizatin**: this can be explained by 1, that that time, two process sync again.
 
 ##### Qemu with 1GB Memory
-![fault rate](./case_1_work_1_2.png)
-![cpu utilization](./case_1_work_1_2_cpu.png)
+![fault rate](./plot/case_1_work_1_2.png)
+![cpu utilization](./plot/case_1_work_1_2_cpu.png)
 
 As we can see from the above plots, soft(minor) page faults grow quickly at first but then flatten out, while hard(major) page faults grow steadily over time.
 
@@ -118,8 +118,8 @@ nice ./work 1024 R 50000 & nice ./work 1024 L 10000 &
 ```
 That's one thread perfrom random access, 50K accesses each iteration, and another perfrom locality-based access, 10k accesses each iteration.
 
-![fault rate](./case_1_work_3_4.png)
-![cpu utilization](./case_1_work_3_4_cpu.png)
+![fault rate](./plot/case_1_work_3_4.png)
+![cpu utilization](./plot/case_1_work_3_4_cpu.png)
 
 **Explanation**:
 - **hard page fault**: the hard page fault grows much slower compared to the pure random case. Because the temporal thread frequently re-accesses the same pages, Linux's **swapping policy**(likely MGLRU for this kernel) keeps these actively used pages in RAM. This means subsequent accesses are far more likely to be memory hits, drastically reducing the need to read from disk and lessening the eviction workload when memory is under pressure.
@@ -142,7 +142,7 @@ In this case, we analyze the CPU utilization as a function of the degree of mult
 Work process 5: 200MB Memory, Random Locality Access, and 10,000 accesses per iteration
 ```
 
-![cpu utilization over work number](./case_2.png).
+![cpu utilization over work number](./plot/case_2.png).
 
 As shown in the plot, CPU utilization increases as the number of workers grows to 16, but drops when the number of workers reaches 20 and 22.
 
