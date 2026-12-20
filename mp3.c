@@ -21,7 +21,7 @@
 #include <linux/cdev.h>
 #include "mp3_given.h"
 
-MODULE_AUTHOR("Zenghao Li");
+MODULE_AUTHOR("Zenghao Li: zenghao2@illinois.edu");
 MODULE_LICENSE("GPL");
 MODULE_DESCRIPTION("CS-423 MP3");
 
